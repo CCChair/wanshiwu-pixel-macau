@@ -439,6 +439,20 @@ img { max-width: 100%; }
 }
 .footer-small { font-size: 13px; opacity: 0.8; margin-top: 6px; }
 
+/* ---------- 像素草地分隔带 ---------- */
+.divider {
+  height: 28px;
+  background-color: var(--grass-dark);
+  background-image:
+    radial-gradient(circle 2.5px at 24px 9px, #f7d154 98%, transparent),
+    radial-gradient(circle 2.5px at 72px 16px, var(--cream) 98%, transparent),
+    radial-gradient(circle 2.5px at 120px 10px, var(--tomato) 98%, transparent),
+    linear-gradient(45deg, var(--grass-light) 33.33%, transparent 33.33%),
+    linear-gradient(-45deg, var(--grass-light) 33.33%, transparent 33.33%);
+  background-size: 144px 28px, 144px 28px, 144px 28px, 32px 28px, 32px 28px;
+  background-repeat: repeat-x;
+}
+
 /* ---------- 滚动出现动画 ---------- */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.55s ease, transform 0.55s ease; }
 .reveal.visible { opacity: 1; transform: none; }
@@ -479,6 +493,7 @@ img { max-width: 100%; }
 </nav>
 
 <main>
+  <div class="divider" aria-hidden="true"></div>
   <!-- ================= 团队成员 ================= -->
   <section class="section" id="members">
     <h2 class="section-title">团队成员</h2>
@@ -521,6 +536,7 @@ img { max-width: 100%; }
     </div>
   </section>
 
+  <div class="divider" aria-hidden="true"></div>
   <!-- ================= 参赛项目 ================= -->
   <section class="section" id="project">
     <h2 class="section-title">参赛项目</h2>
@@ -565,6 +581,7 @@ img { max-width: 100%; }
     </div>
   </section>
 
+  <div class="divider" aria-hidden="true"></div>
   <!-- ================= 参赛目标 ================= -->
   <section class="section" id="goals">
     <h2 class="section-title">参赛目标</h2>
@@ -589,6 +606,7 @@ img { max-width: 100%; }
     </div>
   </section>
 
+  <div class="divider" aria-hidden="true"></div>
   <!-- ================= 服务群体 ================= -->
   <section class="section" id="audience">
     <h2 class="section-title">服务群体</h2>
@@ -613,6 +631,7 @@ img { max-width: 100%; }
   </section>
 </main>
 
+<div class="divider" aria-hidden="true"></div>
 <!-- ================= 页脚 ================= -->
 <footer class="footer">
   <span class="track-tag">创意引擎赛道</span>
