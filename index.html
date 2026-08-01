@@ -141,8 +141,46 @@ img { max-width: 100%; }
 .pixel-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--wood-dark); }
 .pixel-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--wood-dark); }
 
+/* ---------- 游戏菜单栏（sticky 吸顶导航） ---------- */
+.game-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 14px;
+  padding: 10px 12px 14px;
+  background: linear-gradient(180deg, var(--wood) 0%, var(--wood-dark) 100%);
+  border-top: 3px solid var(--wood-dark);
+  border-bottom: 4px solid var(--wood-dark);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+.nav-btn {
+  font-family: "Zpix", "Microsoft YaHei", monospace;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+  text-decoration: none;
+  background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood) 60%, var(--wood-dark) 100%);
+  border: 3px solid var(--wood-dark);
+  border-radius: 4px;
+  padding: 6px 22px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(255, 247, 224, 0.15);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.nav-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(255, 247, 224, 0.15);
+}
+.nav-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(255, 247, 224, 0.15);
+}
+
 /* ---------- 通用板块 ---------- */
-.section { max-width: 1060px; margin: 0 auto; padding: 84px 24px 20px; }
+.section { max-width: 1060px; margin: 0 auto; padding: 84px 24px 20px; scroll-margin-top: 64px; }
 .section-title {
   text-align: center;
   font-size: clamp(30px, 5vw, 44px);
@@ -407,6 +445,8 @@ img { max-width: 100%; }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 900px) {
+  .game-nav { gap: 6px; padding: 8px 6px 11px; }
+  .nav-btn { font-size: 13px; letter-spacing: 0.02em; padding: 5px 10px; }
   .members-grid, .audience-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
   .board-grid { grid-template-columns: 1fr; }
   .hero-panel { padding: 34px 24px 30px; }
@@ -428,6 +468,15 @@ img { max-width: 100%; }
     <a class="pixel-btn" href="#members">开始游戏 ▶</a>
   </div>
 </header>
+
+<!-- ================= 游戏菜单栏 ================= -->
+<nav class="game-nav" aria-label="页面导航">
+  <a class="nav-btn" href="#top">开始</a>
+  <a class="nav-btn" href="#members">村民</a>
+  <a class="nav-btn" href="#project">任务</a>
+  <a class="nav-btn" href="#goals">布告</a>
+  <a class="nav-btn" href="#audience">受众</a>
+</nav>
 
 <main>
   <!-- ================= 团队成员 ================= -->
