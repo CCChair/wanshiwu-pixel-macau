@@ -439,18 +439,14 @@ img { max-width: 100%; }
 }
 .footer-small { font-size: 13px; opacity: 0.8; margin-top: 6px; }
 
-/* ---------- 像素草地分隔带 ---------- */
+/* ---------- 像素草丛分隔带（素材 assets/divider-grass.png，透明底无缝平铺） ---------- */
 .divider {
-  height: 28px;
-  background-color: var(--grass-dark);
-  background-image:
-    radial-gradient(circle 2.5px at 24px 9px, #f7d154 98%, transparent),
-    radial-gradient(circle 2.5px at 72px 16px, var(--cream) 98%, transparent),
-    radial-gradient(circle 2.5px at 120px 10px, var(--tomato) 98%, transparent),
-    linear-gradient(45deg, var(--grass-light) 33.33%, transparent 33.33%),
-    linear-gradient(-45deg, var(--grass-light) 33.33%, transparent 33.33%);
-  background-size: 144px 28px, 144px 28px, 144px 28px, 32px 28px, 32px 28px;
+  height: 48px;
+  background-image: url("assets/divider-grass.png");
   background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: auto 48px;
+  image-rendering: pixelated;
 }
 
 /* ---------- 滚动出现动画 ---------- */
@@ -459,6 +455,7 @@ img { max-width: 100%; }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 900px) {
+  .divider { height: 36px; background-size: auto 36px; }
   .game-nav { gap: 6px; padding: 8px 6px 11px; }
   .nav-btn { font-size: 13px; letter-spacing: 0.02em; padding: 5px 10px; }
   .members-grid, .audience-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
