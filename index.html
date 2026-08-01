@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>万事屋 · 像素澳门 | 澳门创造营</title>
+<meta name="description" content="万事屋团队：《像素澳门》——星露谷物语风格的 AI 生成澳门文旅纪录片。一城烟火，像素新生。" />
+<style>
+/* ---------- 设计变量 ---------- */
+:root {
+  --wood-dark: #5d3a1a;
+  --wood: #8b5a2b;
+  --wood-light: #b87f45;
+  --parchment: #f5e6c8;
+  --parchment-dark: #e8d5a3;
+  --cream: #fffbea;
+  --grass: #6a8f3c;
+  --grass-light: #8fbf5a;
+  --grass-dark: #4e6b2a;
+  --sky: #a8ddf0;
+  --sky-deep: #7ec8e3;
+  --tomato: #c0392b;
+  --ink: #4a3220;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ---------- 像素字体（加载失败时兜底为系统字体，见验证任务） ---------- */
+@font-face {
+  font-family: "Zpix";
+  src: url("https://cdn.jsdelivr.net/gh/SolidZORO/zpix-pixel-font@master/dist/Zpix.ttf") format("truetype");
+  font-display: swap;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  line-height: 1.75;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--sky-deep) 18%, #cfe8b8 46%, var(--grass-light) 78%, var(--grass) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 手工噪点纹理（低 AI 味） */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, .pixel-font {
+  font-family: "Zpix", "PingFang SC", "Microsoft YaHei", monospace;
+}
+
+img { max-width: 100%; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.hero-banner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  filter: brightness(0.94) saturate(1.05);
+}
+.hero-panel {
+  position: relative;
+  z-index: 2;
+  margin: 96px 20px;
+  max-width: 640px;
+  background: rgba(245, 230, 200, 0.92);
+  border: 4px solid var(--wood);
+  box-shadow: 0 0 0 4px var(--wood-dark), 0 16px 0 rgba(93, 58, 26, 0.28);
+  border-radius: 8px;
+  padding: 44px 40px 40px;
+}
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed rgba(139, 90, 43, 0.45);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.wood-sign {
+  display: inline-block;
+  background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood) 55%, var(--wood-dark) 100%);
+  border: 4px solid var(--wood-dark);
+  border-radius: 6px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25), inset 0 0 0 3px rgba(255, 247, 224, 0.18);
+  padding: 14px 52px;
+  margin-bottom: 20px;
+}
+.wood-sign h1 {
+  font-size: clamp(44px, 8vw, 84px);
+  color: var(--cream);
+  text-shadow: 3px 3px 0 var(--wood-dark);
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+.hero-subtitle { font-size: clamp(17px, 2.6vw, 22px); font-weight: 700; letter-spacing: 0.06em; }
+.hero-position { font-size: 15px; opacity: 0.9; margin-top: 6px; }
+.hero-slogan {
+  font-family: "Zpix", "Microsoft YaHei", monospace;
+  font-size: clamp(16px, 2.4vw, 20px);
+  color: var(--tomato);
+  margin: 14px 0 22px;
+  letter-spacing: 0.1em;
+}
+.pixel-btn {
+  display: inline-block;
+  font-family: "Zpix", "Microsoft YaHei", monospace;
+  font-size: 18px;
+  background: var(--grass);
+  color: var(--cream);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  padding: 12px 30px;
+  border: 3px solid var(--wood-dark);
+  border-radius: 4px;
+  box-shadow: 0 5px 0 var(--wood-dark);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.pixel-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--wood-dark); }
+.pixel-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--wood-dark); }
+
+/* ---------- 通用板块 ---------- */
+.section { max-width: 1060px; margin: 0 auto; padding: 84px 24px 20px; }
+.section-title {
+  text-align: center;
+  font-size: clamp(30px, 5vw, 44px);
+  color: var(--wood-dark);
+  text-shadow: 2px 2px 0 rgba(255, 251, 234, 0.6);
+  letter-spacing: 0.1em;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  width: 128px;
+  height: 6px;
+  margin: 16px auto 0;
+  background-image: linear-gradient(90deg, var(--grass-dark) 50%, transparent 50%);
+  background-size: 16px 6px;
+}
+.section-sub { text-align: center; font-size: 14px; letter-spacing: 0.3em; opacity: 0.7; margin-top: 10px; }
+
+/* ---------- 村民档案卡（团队成员） ---------- */
+.card-grid { display: grid; gap: 30px; margin-top: 48px; }
+.members-grid { grid-template-columns: repeat(3, 1fr); }
+.villager-card {
+  position: relative;
+  background: var(--parchment);
+  border: 4px solid var(--wood);
+  border-radius: 6px;
+  box-shadow: 0 0 0 3px var(--wood-dark), 0 10px 0 rgba(93, 58, 26, 0.25);
+  padding: 42px 22px 28px;
+  text-align: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.villager-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed rgba(139, 90, 43, 0.4);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.villager-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 3px var(--wood-dark), 0 16px 0 rgba(93, 58, 26, 0.25);
+}
+.captain-badge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  background: var(--tomato);
+  color: var(--cream);
+  font-family: "Zpix", "Microsoft YaHei", monospace;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  padding: 4px 16px;
+  border: 3px solid var(--wood-dark);
+  border-radius: 4px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+.avatar {
+  width: 128px;
+  height: 128px;
+  object-fit: cover;
+  image-rendering: pixelated;
+  background: var(--parchment-dark);
+  border: 4px solid var(--wood);
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+.villager-card h3 { font-size: 26px; letter-spacing: 0.15em; }
+.villager-role { font-size: 13px; opacity: 0.75; margin-top: 2px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 14px; }
+.tag {
+  background: var(--grass-light);
+  border: 2px solid var(--grass-dark);
+  color: #2f4a14;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: 3px;
+}
+.bio { font-size: 14px; line-height: 1.8; opacity: 0.88; }
+
+/* ---------- 木牌面板（任务日志 / 布告栏） ---------- */
+.wood-panel {
+  position: relative;
+  background: var(--parchment);
+  border: 4px solid var(--wood);
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px var(--wood-dark), 0 12px 0 rgba(93, 58, 26, 0.22);
+  padding: 38px 34px;
+}
+.wood-panel::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed rgba(139, 90, 43, 0.4);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.quest-log { margin-top: 48px; }
+.quest-title { font-size: clamp(26px, 4vw, 34px); color: var(--wood-dark); letter-spacing: 0.08em; }
+.one-liner { font-size: 16px; font-weight: 700; margin-top: 10px; }
+.quest-h {
+  font-family: "Zpix", "Microsoft YaHei", monospace;
+  font-size: 19px;
+  color: var(--grass-dark);
+  margin: 26px 0 12px;
+  letter-spacing: 0.08em;
+}
+.quest-h::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--tomato);
+  border: 2px solid var(--wood-dark);
+  margin-right: 10px;
+}
+.feature-list { list-style: none; }
+.feature-list li {
+  background: rgba(255, 251, 234, 0.65);
+  border: 2px solid var(--parchment-dark);
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+.feature-list strong { color: var(--wood-dark); }
+.flow-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.flow-list li.step {
+  background: var(--wood);
+  color: var(--cream);
+  padding: 6px 14px;
+  border: 2px solid var(--wood-dark);
+  border-radius: 4px;
+}
+.flow-list li.arrow { color: var(--wood-dark); }
+.audience-path { font-size: 15px; }
+
+/* ---------- 对话气泡（痛点分析） ---------- */
+.pain-title {
+  text-align: center;
+  font-family: "Zpix", "Microsoft YaHei", monospace;
+  font-size: clamp(20px, 3.4vw, 26px);
+  color: var(--wood-dark);
+  margin: 56px 0 30px;
+  letter-spacing: 0.08em;
+}
+.bubble {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto 34px;
+  background: var(--cream);
+  border: 3px solid var(--wood);
+  border-radius: 10px;
+  padding: 16px 22px;
+  font-size: 15px;
+  box-shadow: 4px 4px 0 rgba(93, 58, 26, 0.3);
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 36px;
+  width: 18px;
+  height: 18px;
+  background: var(--cream);
+  border-right: 3px solid var(--wood);
+  border-bottom: 3px solid var(--wood);
+  transform: rotate(45deg);
+}
+.bubbles .bubble:nth-child(even)::after { left: auto; right: 36px; }
+.bubble strong { color: var(--tomato); }
+
+/* ---------- 布告栏（参赛目标） ---------- */
+.board-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 48px; }
+.board-col h3 {
+  font-size: 24px;
+  color: var(--wood-dark);
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.pin-list { list-style: none; }
+.pin-list li {
+  position: relative;
+  background: var(--cream);
+  border: 2px solid var(--parchment-dark);
+  border-radius: 4px;
+  padding: 12px 16px 12px 40px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+.pin-list li::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  width: 10px;
+  height: 10px;
+  background: var(--tomato);
+  border: 2px solid var(--wood-dark);
+  border-radius: 2px;
+}
+
+/* ---------- 服务群体 ---------- */
+.audience-grid { grid-template-columns: repeat(3, 1fr); }
+.audience-card {
+  background: rgba(255, 251, 234, 0.9);
+  border: 3px solid var(--wood);
+  border-radius: 6px;
+  box-shadow: 0 6px 0 rgba(93, 58, 26, 0.22);
+  padding: 26px 22px;
+  text-align: center;
+}
+.audience-no {
+  display: inline-block;
+  font-family: "Zpix", "Microsoft YaHei", monospace;
+  background: var(--wood);
+  color: var(--cream);
+  border: 2px solid var(--wood-dark);
+  border-radius: 4px;
+  padding: 2px 10px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+.audience-card h3 { font-size: 20px; color: var(--wood-dark); margin-bottom: 10px; letter-spacing: 0.05em; }
+.audience-card p { font-size: 14px; opacity: 0.9; }
+
+/* ---------- 页脚 ---------- */
+.footer {
+  margin-top: 90px;
+  background: linear-gradient(180deg, var(--wood) 0%, var(--wood-dark) 100%);
+  border-top: 4px solid var(--wood-dark);
+  text-align: center;
+  padding: 34px 20px 30px;
+  color: var(--cream);
+}
+.track-tag {
+  display: inline-block;
+  font-family: "Zpix", "Microsoft YaHei", monospace;
+  background: var(--tomato);
+  border: 2px solid var(--cream);
+  border-radius: 4px;
+  padding: 4px 14px;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.footer-small { font-size: 13px; opacity: 0.8; margin-top: 6px; }
+
+/* ---------- 滚动出现动画 ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .members-grid, .audience-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .board-grid { grid-template-columns: 1fr; }
+  .hero-panel { padding: 34px 24px 30px; }
+  .wood-panel { padding: 30px 20px; }
+  .bubble { padding: 14px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= Hero ================= -->
+<header class="hero" id="top">
+  <img class="hero-banner" src="assets/hero-macau.png" alt="星露谷风格像素画：澳门天际线，大三巴与旅游塔" />
+  <div class="hero-panel">
+    <div class="wood-sign"><h1>万事屋</h1></div>
+    <p class="hero-subtitle">像素澳门 · AI 文旅纪录片</p>
+    <p class="hero-position">本作品记录/呈现的是澳门的世界遗产与市井烟火</p>
+    <p class="hero-slogan">「一城烟火，像素新生」</p>
+    <a class="pixel-btn" href="#members">开始游戏 ▶</a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 团队成员 ================= -->
+  <section class="section" id="members">
+    <h2 class="section-title">团队成员</h2>
+    <p class="section-sub">村民档案 · VILLAGER FILES</p>
+    <div class="card-grid members-grid">
+      <article class="villager-card reveal">
+        <span class="captain-badge">★ 队长</span>
+        <img class="avatar" src="assets/avatar-mengmeng.png" alt="徐萌萌的星露谷风像素头像" />
+        <h3>徐萌萌</h3>
+        <p class="villager-role">队长 · 美学与叙事担当</p>
+        <div class="tags">
+          <span class="tag">视觉设计</span>
+          <span class="tag">脚本写作</span>
+          <span class="tag">文案创作</span>
+        </div>
+        <p class="bio">「让每一帧画面好看，让每一个故事动人。」负责纪录片的视觉风格与脚本叙事。</p>
+      </article>
+      <article class="villager-card reveal">
+        <img class="avatar" src="assets/avatar-ruichen.png" alt="刘芮辰的星露谷风像素头像" />
+        <h3>刘芮辰</h3>
+        <p class="villager-role">创意与方案担当</p>
+        <div class="tags">
+          <span class="tag">灵感策划</span>
+          <span class="tag">Prompt 优化</span>
+          <span class="tag">氛围编程</span>
+        </div>
+        <p class="bio">「把灵感变成可执行的方案。」负责选题策划、Prompt 调优与 vibe coding 实验。</p>
+      </article>
+      <article class="villager-card reveal">
+        <img class="avatar" src="assets/avatar-guanzheng.png" alt="刘官政的星露谷风像素头像" />
+        <h3>刘官政</h3>
+        <p class="villager-role">技术与工具担当</p>
+        <div class="tags">
+          <span class="tag">技术攻坚</span>
+          <span class="tag">工具开发</span>
+          <span class="tag">专业配置</span>
+        </div>
+        <p class="bio">「让每一套工作流稳定落地。」负责技术方案、工具开发与专业环境配置。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 参赛项目 ================= -->
+  <section class="section" id="project">
+    <h2 class="section-title">参赛项目</h2>
+    <p class="section-sub">任务日志 · QUEST LOG</p>
+    <div class="wood-panel quest-log reveal">
+      <h3 class="quest-title">《像素澳门》</h3>
+      <p class="one-liner">一部用 AI 视频生成技术制作的星露谷物语风格澳门文旅纪录片。</p>
+
+      <h4 class="quest-h">三大特色</h4>
+      <ul class="feature-list">
+        <li><strong>星露谷风格化视觉</strong>：全部画面由 AI 生成，统一为治愈系像素田园风，让城市宣传拥有游戏般的亲和力。</li>
+        <li><strong>澳门地标场景还原</strong>：大三巴、议事亭前地、路环渔村等地标的像素化再现，熟悉又新鲜。</li>
+        <li><strong>四季街区叙事</strong>：以游戏式季节流转与街区漫游串联澳门文旅看点，像玩游戏一样游澳门。</li>
+      </ul>
+
+      <h4 class="quest-h">创作流程</h4>
+      <ol class="flow-list">
+        <li class="step">脚本</li>
+        <li class="arrow">→</li>
+        <li class="step">分镜</li>
+        <li class="arrow">→</li>
+        <li class="step">AI 视频生成</li>
+        <li class="arrow">→</li>
+        <li class="step">人工精修</li>
+      </ol>
+
+      <h4 class="quest-h">观众路径</h4>
+      <p class="audience-path">社媒刷到短片 → 观看全集 → 按片中场景实地打卡澳门。</p>
+    </div>
+
+    <h3 class="pain-title">—— 为什么做这件事？——</h3>
+    <div class="bubbles">
+      <div class="bubble reveal">
+        <p><strong>现状问题</strong>：澳门文旅宣传以传统实拍宣传片为主，风格同质化，对年轻群体的吸引力越来越有限。</p>
+      </div>
+      <div class="bubble reveal">
+        <p><strong>影响范围</strong>：Z 世代更偏爱游戏化、二次元内容，传统宣传难以触达，制约了澳门文旅在年轻客群中的传播力。</p>
+      </div>
+      <div class="bubble reveal">
+        <p><strong>现有方案不足</strong>：传统宣传片成本高、周期长、风格老化；而普通 AI 视频缺乏统一的美术风格，质感参差不齐。（以上为团队调研观察）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 参赛目标 ================= -->
+  <section class="section" id="goals">
+    <h2 class="section-title">参赛目标</h2>
+    <p class="section-sub">布告栏 · BULLETIN BOARD</p>
+    <div class="board-grid">
+      <div class="wood-panel board-col reveal">
+        <h3>本季目标</h3>
+        <ul class="pin-list">
+          <li>完成《像素澳门》首集成片，打磨一套可复用的 AI 视频生成工作流</li>
+          <li>在社媒发布作品，获取第一批真实观众的反馈</li>
+        </ul>
+      </div>
+      <div class="wood-panel board-col reveal">
+        <h3>来年愿景</h3>
+        <ul class="pin-list">
+          <li>「像素澳门」系列化 IP：按季节与街区持续更新</li>
+          <li>与澳门文旅机构合作，让作品真正用于城市宣传</li>
+          <li>AI 视频工作流产品化，服务更多城市的文旅需求</li>
+          <li>以此项目为起点，探索创业的可能</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 服务群体 ================= -->
+  <section class="section" id="audience">
+    <h2 class="section-title">服务群体</h2>
+    <p class="section-sub">谁会喜欢这部作品 · FOR WHOM</p>
+    <div class="card-grid audience-grid">
+      <div class="audience-card reveal">
+        <span class="audience-no">01</span>
+        <h3>计划来澳的游客</h3>
+        <p>用一支纪录片提前遇见澳门的烟火与浪漫，照着像素地图规划下一趟旅程。</p>
+      </div>
+      <div class="audience-card reveal">
+        <span class="audience-no">02</span>
+        <h3>澳门本地居民</h3>
+        <p>在熟悉的街角发现新的可爱，让家乡被更多人温柔地看见。</p>
+      </div>
+      <div class="audience-card reveal">
+        <span class="audience-no">03</span>
+        <h3>文旅传播机构</h3>
+        <p>获得一套低成本、风格统一、年轻人爱看的城市宣传新范式。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer class="footer">
+  <span class="track-tag">创意引擎赛道</span>
+  <p>万事屋 · 澳门创造营 2026</p>
+  <p class="footer-small">一城烟火，像素新生 © 2026 万事屋团队</p>
+</footer>
+
+<script>
+(function () {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
