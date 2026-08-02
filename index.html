@@ -261,7 +261,41 @@ img { max-width: 100%; }
   padding: 2px 10px;
   border-radius: 3px;
 }
-.bio { font-size: 14px; line-height: 1.8; opacity: 0.88; }
+.bio { font-size: 14px; line-height: 1.8; opacity: 0.88; text-align: left; }
+/* ---------- 干员档案资料表 ---------- */
+.op-profile {
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 2px dashed rgba(93, 58, 26, 0.35);
+  text-align: left;
+}
+.profile-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 2;
+  border-bottom: 1px dashed rgba(93, 58, 26, 0.18);
+}
+.profile-row:last-child { border-bottom: none; }
+.profile-label {
+  flex: 0 0 3em;
+  color: var(--wood);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+.profile-value { color: #6b4f2a; }
+/* 干员台词金句条 */
+.op-quote {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(106, 143, 60, 0.12);
+  border-left: 4px solid var(--grass);
+  color: var(--grass-dark);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+}
 .villager-contact {
   font-family: "Zpix", "Microsoft YaHei", monospace;
   font-size: 14px;
@@ -506,36 +540,39 @@ img { max-width: 100%; }
         <span class="captain-badge">★ 队长</span>
         <img class="avatar" src="assets/avatar-mengmeng.png" alt="谭萌萌的星露谷风像素头像" />
         <h3>谭萌萌</h3>
-        <p class="villager-role">队长 · 美学与叙事担当</p>
-        <div class="tags">
-          <span class="tag">视觉设计</span>
-          <span class="tag">脚本写作</span>
-          <span class="tag">文案创作</span>
+        <p class="villager-role">高级精英干员 · 沃尔珀</p>
+        <div class="op-profile">
+          <div class="profile-row"><span class="profile-label">性别</span><span class="profile-value">女</span></div>
+          <div class="profile-row"><span class="profile-label">生日</span><span class="profile-value">9 月 5 日</span></div>
+          <div class="profile-row"><span class="profile-label">特长</span><span class="profile-value">头发</span></div>
         </div>
-        <p class="bio">「让每一帧画面好看，让每一个故事动人。」负责纪录片的视觉风格与脚本叙事。</p>
+        <p class="bio">我是谭萌萌，姑且算是万事屋的队长！爱好广泛但缺少耐心，不过也要坚信三分钟的热情就会得到三分钟的收获，目前在团队的定位是：不做设计的剪辑不是好写手。</p>
+        <p class="op-quote">『我们就是远近闻名的万事屋！』</p>
         <p class="villager-contact">手机：17765712636</p>
       </article>
       <article class="villager-card reveal">
         <img class="avatar" src="assets/avatar-ruichen.png" alt="刘芮辰的星露谷风像素头像" />
         <h3>刘芮辰</h3>
-        <p class="villager-role">创意与方案担当</p>
-        <div class="tags">
-          <span class="tag">灵感策划</span>
-          <span class="tag">Prompt 优化</span>
-          <span class="tag">氛围编程</span>
+        <p class="villager-role">高级精英干员 · 鲁珀</p>
+        <div class="op-profile">
+          <div class="profile-row"><span class="profile-label">性别</span><span class="profile-value">女</span></div>
+          <div class="profile-row"><span class="profile-label">生日</span><span class="profile-value">4 月 24 日</span></div>
+          <div class="profile-row"><span class="profile-label">特长</span><span class="profile-value">身高特长、爱吃饭、睡觉、鬼点子生成中</span></div>
         </div>
-        <p class="bio">「把灵感变成可执行的方案。」负责选题策划、Prompt 调优与 vibe coding 实验。</p>
+        <p class="bio">万事屋小队，鲁珀干员 Kianna 报道，每天脑海里都是各种各样的鬼点子所以放弃了睡觉时间勇闯 AI 大赛来了，最强卡点王 ddl 战神来了，唯一的目标是能按时提交（你加油吧），然后希望能做出来一些有趣的东西！</p>
+        <p class="op-quote">『已经在做了，请敬候佳音吧。』</p>
       </article>
       <article class="villager-card reveal">
         <img class="avatar" src="assets/avatar-guanzheng.png" alt="刘官政的星露谷风像素头像" />
         <h3>刘官政</h3>
-        <p class="villager-role">技术与工具担当</p>
-        <div class="tags">
-          <span class="tag">技术攻坚</span>
-          <span class="tag">工具开发</span>
-          <span class="tag">专业配置</span>
+        <p class="villager-role">高级精英干员 · 菲林</p>
+        <div class="op-profile">
+          <div class="profile-row"><span class="profile-label">性别</span><span class="profile-value">男</span></div>
+          <div class="profile-row"><span class="profile-label">生日</span><span class="profile-value">7 月 17 日</span></div>
+          <div class="profile-row"><span class="profile-label">特长</span><span class="profile-value">打电动、研究新兴 AI 技术、对着电脑鼓捣一整天</span></div>
         </div>
-        <p class="bio">「让每一套工作流稳定落地。」负责技术方案、工具开发与专业环境配置。</p>
+        <p class="bio">万事屋小队菲林干员刘官政报道，平时喜欢宅在家里打电动，也爱研究各种新鲜的 AI 技术，经常从“简单试试”一路折腾到天亮。希望这次能用 AI 做出一些有趣的东西，前提是别在截止前还调参数。</p>
+        <p class="op-quote">『再等一下，最后一个参数调完就能跑了。』</p>
       </article>
     </div>
   </section>
